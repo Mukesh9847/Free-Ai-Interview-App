@@ -1,10 +1,9 @@
 import dayjs from "dayjs";
 import { Interview } from "@/lib/data";
 import Image from "next/image";
-import { companyLogos } from "@/lib/Companylogos";
 import { Trophy } from "lucide-react";
 import { TechLogo } from "./Techlogo";
-
+import { CompanyLogo } from "../CompanyLogos"
 export function InterviewCard({
   company,
   role,
@@ -16,7 +15,6 @@ export function InterviewCard({
   finalAssessment,
   createdAt,
 }: Interview) {
-  const logoPath = company ? companyLogos[company.toLowerCase()] : null;
   const firstLetter = role.charAt(0).toUpperCase();
 
   const isTechnical = type.toLowerCase().includes("tech");
@@ -47,22 +45,8 @@ export function InterviewCard({
     <article className="p-6 border border-white/10 rounded-2xl bg-[#0a0f1d] hover:border-white/30 transition-colors flex flex-col gap-4">
       <header className="flex justify-between items-start">
         <div className="flex items-center gap-4">
-          {/* Company Logo */}
-          <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center shadow-lg flex-shrink-0 overflow-hidden">
-            {logoPath ? (
-              <Image
-                src={logoPath}
-                alt={`${company} logo`}
-                width={48}
-                height={48}
-                className="w-full h-full object-cover"
-              />
-            ) : (
-              <span className="text-black font-bold text-xl">
-                {firstLetter}
-              </span>
-            )}
-          </div>
+          {/* Micro Client Component for Company Logo */}
+          <CompanyLogo company={company} firstLetter={firstLetter} />
 
           <div>
             <h3 className="text-lg font-semibold text-white">{role}</h3>
@@ -114,6 +98,7 @@ export function InterviewCard({
         </ul>
       </section>
 
+      {/* Feedback Section */}
       <div className="space-y-1">
         <p className="text-xs font-semibold text-neutral-500 uppercase tracking-wider">
           Feedback
@@ -124,6 +109,7 @@ export function InterviewCard({
         </p>
       </div>
 
+      {/* Tech Stack Footer */}
       <footer className="flex flex-wrap gap-2 mt-auto pt-2">
         {techstack.map((tech) => (
           <TechLogo key={tech} tech={tech} />

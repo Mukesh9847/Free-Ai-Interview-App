@@ -1,6 +1,13 @@
-export const companyLogos: Record<string, string> = {
-  facebook: "/company-logos/facebook.webp",
-  instagram: "/company-logos/insta.jpg",
-  insta: "/company-logos/insta.jpg", 
-  tiktok: "/company-logos/tiktok.avif",
-};
+export function getCompanyLogo(company: string): string {
+  const cleanName = company.toLowerCase().trim().replace(/\s+/g, "");
+
+  const aliases: Record<string, string> = {
+    insta: "instagram",
+    fb: "facebook",
+    meta: "meta",
+  };
+
+  const slug = aliases[cleanName] || cleanName;
+
+   return `https://cdn.simpleicons.org/${slug}`;;
+}

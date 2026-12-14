@@ -26,7 +26,14 @@ An AI-powered technical interview platform built with Next.js 16 and TypeScript.
 - **Strict Server/Client Boundaries:** Extracted image fallbacks (`onError`) into a micro `<TechLogo />` Client Component so `InterviewCard` and `dashboard/page.tsx` remain 100% Server Components.
 - **CDN Data Normalization Layer:** Built a hybrid string normalization + dictionary mapping utility (`getTechLogo`) to map database strings (e.g., `"Next.js"`, `"Tailwind CSS"`) directly to Devicon CDN paths without 404 errors.
 
+## Database: PostgreSQL on Neon
+- **What:** Hosted PostgreSQL. The app connects to it over the network using a connection string.
+- **Connection string:** `postgresql://user:password@host/db`. It contains credentials, so it lives in `.env.local` and is never committed.
+- **Why Postgres:** Relational data (user → interviews → messages) maps naturally to tables with foreign keys.
+- **Mandatory rule:** Secrets always go in environment variables, never in code or Git.
+
 ## 🛠️ Getting Started
 1. Install dependencies:
    ```bash
    npm install
+

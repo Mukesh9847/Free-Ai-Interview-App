@@ -1,6 +1,6 @@
 'use client';
 
-import { getTechLogo } from "@/lib/languages-logos";
+import { getTechLogo } from "@/lib/languagesLogos";
 
 export function TechLogo({ tech }: { tech: string }) {
   const logoUrl = getTechLogo(tech);

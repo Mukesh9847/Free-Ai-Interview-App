@@ -3,20 +3,10 @@ export function getTechLogo(tech: string) {
   const normalized = tech.toLowerCase().replace(".js", "").replace(".", "");
 
   // 2. Translate names to match the CDN folder structure
-  const mapping: Record<string, string> = {
+    const mapping: Record<string, string> = {
     node: "nodejs",
-    react: "react",
-    typescript: "typescript",
-    javascript: "javascript",
-    mongodb: "mongodb",
-    postgresql: "postgresql",
-    postgres: "postgresql",
-    express: "express",
-    java: "java",
-    python: "python",
-    go: "go",
-
     next: "nextjs",
+    postgres: "postgresql",
     "tailwind css": "tailwindcss",
     tailwind: "tailwindcss",
   };

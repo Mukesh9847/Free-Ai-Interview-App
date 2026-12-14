@@ -24,4 +24,4 @@ export async function generateSpeech(text: string): Promise<string> {
   const base64Audio = Buffer.from(arrayBuffer).toString('base64')
   
   return base64Audio
-}
+} 
