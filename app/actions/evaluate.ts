@@ -8,7 +8,9 @@ type Message = {
 export async function evaluateInterview(chatHistory: Message[]): Promise<{ score: number, feedback: string }> {
   const gradingPrompt: Message = {
     role: "system",
-    content: "You are an expert technical evaluator. Review the interview transcript. Provide a score from 0 to 100 and a brief 2-sentence feedback summary. Return ONLY a valid JSON object with the keys 'score' (number) and 'feedback' (string). Do not include markdown formatting."
+    content: `You are an expert technical evaluator. Review the interview transcript. 
+    Provide a score from 0 to 100 and a brief 2-sentence feedback summary. Return ONLY a 
+    valid JSON object with the keys 'score' (number) and 'feedback' (string). Do not include markdown formatting.`
   };
 
   const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
@@ -37,10 +39,10 @@ export async function evaluateInterview(chatHistory: Message[]): Promise<{ score
   console.log("Raw AI Response:", rawContent); 
 
   try {
-    // 1. Strip out markdown backticks if the AI added them
+    // Strip out markdown backticks if the AI added them
     const cleanedContent = rawContent.replace(/```json/g, "").replace(/```/g, "").trim();
     
-    // 2. Parse the clean string
+    //  Parse the clean string
     const parsed = JSON.parse(cleanedContent);
     
     if (typeof parsed.score !== 'number') throw new Error("Score is missing");

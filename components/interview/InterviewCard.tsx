@@ -1,5 +1,5 @@
 import dayjs from "dayjs";
-import { Interview } from "@/lib/data";
+import { Interview } from "@/lib/types";
 import Image from "next/image";
 import { Trophy } from "lucide-react";
 import { TechLogo } from "./Techlogo";
