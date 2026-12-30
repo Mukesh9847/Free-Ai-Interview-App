@@ -4,8 +4,8 @@ import { Suspense } from "react";
 import { desc } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { interviews } from "@/lib/db/schema";
-import { InterviewCard } from "@/components/interview/InterviewCard";
-import { CreateInterviewModal } from "@/components/interview/CreateInterviewButton";
+import { InterviewCard } from "@/components/interview/card/InterviewCard";
+import { CreateInterviewModal } from "@/components/interview/create/CreateInterviewButton";
 
 async function RecentInterviews() {
   const dbInterviews = await db

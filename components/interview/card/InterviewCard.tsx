@@ -2,8 +2,8 @@ import dayjs from "dayjs";
 import { Interview } from "@/lib/types";
 import Image from "next/image";
 import { Trophy } from "lucide-react";
-import { TechLogo } from "./Techlogo";
-import { CompanyLogo } from "../CompanyLogos"
+import { TechLogo } from "../Techlogo";
+import { CompanyLogo } from "../../CompanyLogos"
 export function InterviewCard({
   company,
   role,

@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { db } from "@/lib/db";
 import { interviews } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
-import { InterviewRoom } from "@/components/interview/InterviewRoom";
+import { InterviewRoom } from "@/components/interview/room/InterviewRoom";
 
 async function InterviewRoomWrapper({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
